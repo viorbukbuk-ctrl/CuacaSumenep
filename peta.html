@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Peta Cuaca</title>
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<nav class="pastel-nav">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="peta.html">Peta</a>
+    <a href="grafik.html">Grafik</a>
+    <a href="prakiraan.html">Prakiraan</a>
+</nav>
+
+<header>
+    <h1>🗺 Peta Cuaca Sumenep</h1>
+    <p>Menampilkan prakiraan 7 hari × 24 jam dan grafik suhu mini</p>
+</header>
+
+<div class="container">
+    <div id="map"></div>
+
+    <div class="card-pastel" id="detail">
+        <h3>Detail Prakiraan</h3>
+        <p>Pilih kecamatan di peta untuk melihat datanya.</p>
+    </div>
+</div>
+
+<script src="map.js"></script>
+
+</body>
+</html>

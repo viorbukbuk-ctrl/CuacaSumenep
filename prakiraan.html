@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Prakiraan 7 Hari × 24 Jam</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* === Tambahan styling untuk kotak-kotak pastel === */
+
+.day-card {
+  background: #ffe6f2;
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+}
+
+.day-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #d24c7c;
+  text-align: center;
+}
+
+.hour-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.hour-box {
+  background: white;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  text-align: center;
+  font-size: 14px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hour-box:hover {
+  transform: scale(1.05);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+
+/* warna pastel */
+.cerah-box { background: #fff7b3; }
+.berawan-box { background: #e0e9ff; }
+.hujan-ringan-box { background: #d4ffe0; }
+.hujan-sedang-box { background: #ffd8a8; }
+.hujan-lebat-box { background: #ffc2c2; }
+</style>
+</head>
+
+<body>
+
+<nav class="pastel-nav">
+  <a href="dashboard.html">Dashboard</a>
+  <a href="peta.html">Peta</a>
+  <a href="grafik.html">Grafik</a>
+  <a href="prakiraan.html">Prakiraan</a>
+</nav>
+
+<header>
+  <h1>📅 Prakiraan 7 Hari × 24 Jam</h1>
+  <p>Pilih kecamatan → lihat detail 24 jam setiap hari</p>
+</header>
+
+<main class="container">
+  <div class="card-pastel text-center">
+    <label for="kecPick">Pilih Kecamatan:</label>
+    <select id="kecPick" style="padding:8px; border-radius:8px; margin-left:8px;"></select>
+  </div>
+
+  <div id="forecastArea"></div>
+</main>
+
+
+<script>
+// ================= EMOJI =================
+function emot(k){
+  if(!k) return "❓";
+  if (k.includes("Cerah")) return "☀️";
+  if (k.includes("Berawan")) return "⛅";
+  if (k.includes("Hujan Ringan")) return "🌦️";
+  if (k.includes("Hujan Sedang")) return "🌧️";
+  if (k.includes("Hujan Lebat")) return "⛈️";
+  return "❓";
+}
+
+// ================= LOAD KECAMATAN =================
+async function loadKecs(){
+  const res = await fetch('/api/kecamatan');
+  const list = await res.json();
+  const sel = document.getElementById('kecPick');
+  sel.innerHTML = "";
+  list.forEach(k => sel.add(new Option(k,k)));
+  sel.addEventListener('change', ()=> renderForecast(sel.value));
+  sel.selectedIndex = 0;
+  renderForecast(sel.value);
+}
+
+// ================= BUILD HARI =================
+function boxColor(cuaca){
+  if (cuaca.includes("Cerah")) return "cerah-box";
+  if (cuaca.includes("Berawan")) return "berawan-box";
+  if (cuaca.includes("Hujan Ringan")) return "hujan-ringan-box";
+  if (cuaca.includes("Hujan Sedang")) return "hujan-sedang-box";
+  if (cuaca.includes("Hujan Lebat")) return "hujan-lebat-box";
+  return "";
+}
+
+function dayToHTML(day){
+  let html = `<div class="day-card">
+    <div class="day-title">${day.hari} — ${day.tanggal}</div>
+    <div class="hour-grid">`;
+
+  day.data.forEach(item => {
+    html += `
+      <div class="hour-box ${boxColor(item.cuaca)}">
+        <div><strong>${item.jam}</strong></div>
+        <div style="font-size:22px; margin:4px 0">${emot(item.cuaca)}</div>
+        <div>${item.cuaca}</div>
+        <div style="font-size:12px; color:#444; margin-top:4px">
+          🌡 ${item.suhu}°C · 💧${item.kelembaban}%
+        </div>
+      </div>`;
+  });
+
+  html += `</div></div>`;
+  return html;
+}
+
+// ================= RENDER FULL FORECAST =================
+async function renderForecast(kec){
+  const area = document.getElementById('forecastArea');
+  area.innerHTML = `<p style="text-align:center">Memuat data ${kec}...</p>`;
+
+  try {
+    const res = await fetch(`/api/forecast/${encodeURIComponent(kec)}`);
+    if (!res.ok) throw new Error("Gagal ambil data");
+
+    const data = await res.json();
+
+    let html = "";
+    data.forecast.forEach(day => {
+      html += dayToHTML(day);
+    });
+
+    area.innerHTML = html;
+
+  } catch (err) {
+    area.innerHTML = `<p style="text-align:center;color:red;">Terjadi error: ${err.message}</p>`;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', loadKecs);
+</script>
+
+</body>
+</html>

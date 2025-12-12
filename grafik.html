@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Grafik Suhu</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<nav class="pastel-nav">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="peta.html">Peta</a>
+    <a href="grafik.html">Grafik</a>
+    <a href="prakiraan.html">Prakiraan</a>
+</nav>
+
+<header>
+    <h1>🌡 Grafik Suhu 7 Hari</h1>
+    <p>Data otomatis, bisa pilih kecamatan</p>
+</header>
+
+<div class="container">
+
+    <div class="card-pastel text-center">
+        <label>Pilih Kecamatan:</label>
+        <select id="selectKec" class="btn-green">
+        </select>
+    </div>
+
+    <div class="card-pastel">
+        <canvas id="chartSuhu"></canvas>
+    </div>
+
+</div>
+
+<script src="grafik.js"></script>
+
+</body>
+</html>

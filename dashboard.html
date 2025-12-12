@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Dashboard Cuaca</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="pastel-nav">
+  <a href="dashboard.html">Dashboard</a>
+  <a href="peta.html">Peta</a>
+  <a href="grafik.html">Grafik</a>
+  <a href="prakiraan.html">Prakiraan</a>
+</nav>
+
+<header>
+  <h1>🌤 Dashboard Cuaca</h1>
+  <p>Cuaca saat ini & prediksi beberapa jam ke depan (per kecamatan)</p>
+</header>
+
+<main class="container">
+  <div class="card-pastel text-center">
+    <label for="kecSelect">Pilih Kecamatan:</label>
+    <select id="kecSelect" style="padding:8px; border-radius:8px; margin-left:8px;"></select>
+    <div id="keterangan" style="margin-top:10px; color:#3b6b57; font-weight:600;"></div>
+
+    <div style="display:flex; justify-content:center; gap:30px; margin-top:18px; flex-wrap:wrap;">
+      <div>
+        <h3>Cuaca Sekarang</h3>
+        <div id="nowJam" class="muted-small"></div>
+        <div id="nowEmot" style="font-size:36px; margin:6px 0;"></div>
+        <div id="nowCond" style="font-size:18px; font-weight:700;"></div>
+        <div id="nowSuhu" style="font-size:20px; margin-top:6px;"></div>
+        <div id="nowHum" style="color:#666;"></div>
+      </div>
+
+      <div>
+        <h3>Prediksi ~ beberapa jam</h3>
+        <div id="nextHours"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:18px;">
+      <button id="btnRefresh" class="btn-pink">Perbarui (API)</button>
+    </div>
+  </div>
+</main>
+
+<script src="dom-cuaca.js"></script>
+</body>
+</html>
